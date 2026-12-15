@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Rivendell · an explorable three.js fan tribute</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Walk and fly through a fan-made, fully procedural three.js Rivendell: elven terraces, waterfalls and autumn trees at golden hour.">
+<style>
+  html,body{margin:0;height:100%;background:#0d0b09;overflow:hidden;font-family:Georgia,'Times New Roman',serif;color:#fff}
+  canvas{display:block;width:100vw;height:100vh;touch-action:none}
+  #ui{position:fixed;inset:0;pointer-events:none;transition:opacity .4s}
+  #ui.hidden{opacity:0}
+  #title{position:absolute;left:22px;top:18px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  #title h1{margin:0;font-size:20px;font-weight:400;letter-spacing:.08em}
+  #title p{margin:4px 0 0;font:12px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;opacity:.75}
+  #bar{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}
+  #bar button{background:rgba(20,16,12,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,235,200,.22);border-radius:999px;padding:9px 16px;font:13px system-ui,sans-serif;cursor:pointer}
+  #bar button.on{background:rgba(236,200,130,.92);color:#1b1306;border-color:transparent}
+  #hint{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);font:12px system-ui,sans-serif;opacity:.85;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap}
+  #fps{position:absolute;right:16px;top:16px;font:11px ui-monospace,monospace;opacity:.6}
+  #credit{position:fixed;left:0;right:0;bottom:8px;text-align:center;font:10.5px system-ui,sans-serif;opacity:.6;text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:auto}
+  #credit a{color:#fff}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.12em;background:#0d0b09;transition:opacity .8s;text-align:center;padding:20px}
+  #loading.done{opacity:0;pointer-events:none}
+  @media (max-width:600px){#hint{font-size:11px;white-space:normal;width:90%}#credit{font-size:9px}}
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/jsm/" } }
+</script>
+</head>
+<body>
+<div id="loading">ENTERING THE HIDDEN VALLEY…</div>
+<div id="ui">
+  <div id="title"><h1>Rivendell</h1><p>An explorable, fully procedural three.js fan tribute · golden hour in the hidden valley</p></div>
+  <div id="fps"></div>
+  <div id="hint"></div>
+  <div id="bar">
+    <button id="bTour" class="on">Tour (T)</button>
+    <button id="bWalk">Walk</button>
+    <button id="bFly">Fly (F)</button>
+    <button id="bHide">Hide UI (H)</button>
+  </div>
+  <div id="credit">Fan-made tribute, not affiliated with the Tolkien Estate, Middle-earth Enterprises or Warner Bros. · CC0 sky &amp; textures (Poly Haven, ambientCG) · three.js (MIT) · <a href="CREDITS.md" target="_blank">credits</a></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
